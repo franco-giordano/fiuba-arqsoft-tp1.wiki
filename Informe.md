@@ -1,9 +1,14 @@
 # Informe
 
-## Análisis de Endpoints Creados
+## Seccion 1 - Análisis de Endpoints Creados
+
+### Primer Caso - Un nodo
+
+#### Endpoint: /ping
+
+Comenzamos con un breakpoint test (...)
 
 
-
-## Análisis de Bbox
+## Seccion 2 - Análisis de Bbox
 
 
