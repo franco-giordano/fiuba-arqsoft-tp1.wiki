@@ -21,7 +21,9 @@ Recordar que el plan no sera alcanzar los 10000 usuarios, sino cortar el test cu
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/1-breakpoint/ping/run2-cut1.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/1-breakpoint/ping/run2-cut2.png?raw=true)
 
+Vemos primero que el servicio comienza a degradarse justo antes de las 20:05:00. Esto significa que /ping podra responder a las peticiones normalmente siempre y cuando tengamos menos de ~6.5K requests/s.
 
+Pasadas las 6.5K/s el tiempo de respuesta se eleva considerablemente, y obtenemos los primeros errores.
 
 ## Seccion 2 - Análisis de Bbox
 
