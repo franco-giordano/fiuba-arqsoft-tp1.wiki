@@ -6,7 +6,21 @@
 
 #### Endpoint: /ping
 
-Comenzamos con un breakpoint test (...)
+Analizaremos primero este endpoint para descubrir las limitaciones del sistema. Al tomar un endpoint tan simple como este esperamos que sus resultados sirvan como una 'referencia maxima' para el resto de los endpoints: evidentemente /ping tendra mucho mejor performance que /sync, /async y /heavy.
+
+Comenzamos con un breakpoint test para encontrar el punto de quiebre del mismo, teniendo una configuracion como la siguiente:
+```yaml
+phases:
+  - name: Ramp
+    duration: 300
+    arrivalRate: 10
+    rampTo: 10000
+```
+
+Recordar que el plan no sera alcanzar los 10000 usuarios, sino cortar el test cuando se evidencien las fallas en el sistema. Luego de ejectuar una prueba durante 4 minutos aproximadamente, encontramos el punto:
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/1-breakpoint/ping/run2-cut1.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/1-breakpoint/ping/run2-cut2.png?raw=true)
+
 
 
 ## Seccion 2 - Análisis de Bbox
