@@ -35,6 +35,6 @@ PRUEBA:
 
 PRUEBA2: 
 
-![run-sync](https://user-images.githubusercontent.com/43799596/168492734-7c8570b8-a0bb-4836-ad7c-f79f90710310.png)
+<iframe src="http://localhost/d-solo/arxIPammk/hardcoders?orgId=1&from=1652645134539&to=1652645390622&panelId=14" width="450" height="200" frameborder="0"></iframe>
 
 
