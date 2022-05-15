@@ -25,6 +25,12 @@ Vemos primero que el servicio comienza a degradarse justo antes de las 20:05:00.
 
 Pasadas las 6.5K/s el tiempo de respuesta se eleva considerablemente, y obtenemos los primeros errores.
 
+PRUEBA: 
+
+![breakpoint-async-req1](https://user-images.githubusercontent.com/43834276/168492352-3045ecf2-4105-4215-96b9-5c8aa6174160.png)
+
+
+
 ## Seccion 2 - Análisis de Bbox
 
 
