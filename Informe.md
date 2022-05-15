@@ -29,13 +29,36 @@ PRUEBA:
 
 ![breakpoint-async-req1](https://user-images.githubusercontent.com/43834276/168492352-3045ecf2-4105-4215-96b9-5c8aa6174160.png)
 
-
-
 ## Seccion 2 - Análisis de Bbox
 
-PRUEBA2: 
+De los resultados obtenidos en los análisis previos, observamos que uno de los endpoints de bbox tiene una baja tolerancia a un nivel medio de requests por segundo. Nuestra hipótesis es que dicho endpoint fue implementado de forma sincrónica con un número desconocido de threads. Al recibir una request, esta será asignada a algún thread libre el cuál se bloqueará en ella hasta poder dar una respuesta al cliente.
+
+Relizaremos un estudio sobre ambos endpoints para caracterizarlos. 
+El análisis comienza con un escenario que envía una request por segundo, con el objetivo de medir el tiempo de respuesta de ambos endpoints con baja carga.
+Luego, la carga comienza a aumentar de forma lineal hasta alcanzar unas 8 request por segundo, punto en el que observamos que el presunto endpoint sincrónico comenzaba a fatigarse.
+
+### Análisis para el endpoint sincrónico
+
+En el siguiente gráfico se observa la cantidad ideal de requests generadas por Artillery en función del tiempo. Es decir, en base al escenario propuesto cuántas requests deberían enviarse al servidor. 
 
 ![image](https://user-images.githubusercontent.com/43799596/168493377-72fc5151-d93a-48b5-b430-c998c4dbe54d.png)
+
+En el siguiente gráfico se observa la tasa efectiva de generación de Artillery.
+
+![image](https://user-images.githubusercontent.com/43799596/168494259-95ca0ba3-055d-408d-869a-b45431048f61.png)
+
+Observamos que la tasa máxima de envío se estanca en 6.9 r/s, cuando la tasa máxima del caso ideal subió hasta 8 r/s. Esto nos quiere decir que el servidor ha comenzado a saturarse y Artillery está manteniendo la tasa de envío al máximo valor posible.
+
+
+
+### Análisis para el endpoint asincrónico
+
+
+
+### Comparación de resultados
+
+ACA PIDIERON QUE PONGAMOS UNA TABLA
+
 
 
 
