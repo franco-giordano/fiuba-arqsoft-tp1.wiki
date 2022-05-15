@@ -60,7 +60,7 @@ Si continuamos observando este gráfico, vemos como la latencia comienza a aumen
 Podemos estimar la cantidad de workers asignados a este endpoint de la siguiente forma
 
 
-<img src="http://www.sciweavers.org/tex2img.php?eq=%0A%5Clambda%20_i%3A%20%5Ctext%7BTasa%20de%20recepcion%20de%20requests%7D%0A%0A%5Clambda%20_p%3A%20%5Ctext%7BTasa%20de%20procesamiento%20de%20requests%20del%20endpoint%7D%0A%0A%5Clambda%20_w%3A%20%5Ctext%7BTasa%20de%20procesamiento%20de%20requests%20de%20un%20worker%20del%20endpoint%7D%0A%0AW%3A%20%5Ctext%7BNumero%20de%20workers%20asignados%20al%20endpoint%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="\lambda _i: \text{Tasa de recepcion de requests}\lambda _p: \text{Tasa de procesamiento de requests del endpoint}\lambda _w: \text{Tasa de procesamiento de requests de un worker del endpoint}W: \text{Numero de workers asignados al endpoint}" width="558" height="79" />
+![image](https://user-images.githubusercontent.com/43799596/168496767-975ac688-a525-4259-8eab-52275bb81b51.png)
 
 Veremos que, la tasa de procesamiento total del endpoint está relacionada con la tasa de procesamiento por worker y el número de workers asignados.
 $$
