@@ -61,7 +61,6 @@ Si continuamos observando este gráfico, vemos como la latencia comienza a aumen
 
 Podemos estimar la cantidad de workers asignados a este endpoint de la siguiente forma
 
-
 ![image](https://user-images.githubusercontent.com/43799596/168496767-975ac688-a525-4259-8eab-52275bb81b51.png)
 
 Veremos que, la tasa de procesamiento total del endpoint está relacionada con la tasa de procesamiento por worker y el número de workers asignados.
@@ -83,8 +82,30 @@ Por ende la estimación de la cantidad de workers es:
 
 ### Análisis para el endpoint asincrónico
 
+Repetiremos el análisis para el endpoint que consideramos asincrónico, esta vez aumentando el número máximo de requests por segundo a enviar a un pico de 140 r/s con el objetivo de eliminar cualquier tipo de factor externo de los resultados obtenidos.
 
+En el siguiente gráfico se observa la cantidad ideal de requests generadas por Artillery en función del tiempo.
+
+![scenarios-created-async](https://user-images.githubusercontent.com/43799596/168498465-38d72cf3-af24-49ef-b1d0-236f943184b3.png)
+
+En el siguiente gráfico se observa la tasa efectiva de generación de Artillery.
+
+![rquest-per-second-async](https://user-images.githubusercontent.com/43799596/168498475-cd73d9b3-a546-4aa9-8e4a-1ced56bc7293.png)
+
+Observamos que ambos gráficos son practicamente idénticos, por lo que Artillery no se vió en la necesidad de aplicar throttling al envío de requests como si sucedió en el endpoint anterior.
+
+En el siguiente gráfico vemos la latencia de cada request enviada.
+
+![latency-async](https://user-images.githubusercontent.com/43799596/168498487-b24a282a-3357-4556-81a1-00eea9f9a90c.png)
+
+Observamos que la latencia se mantuvo en un valor constante de 1.51 s a lo largo de toda la prueba, con pequeñas oscilaciones de unos pocos milisegundos, que coinciden con pequeños picos en la tasa de request por segundo enviadas.
+
+Analizando los 3 gráficos es claro ver que este endpoint no tuvo mayor problema al procesar esta cantidad de request, mucho mayor a la utilizada para el análisis del endpoint anterior. 
+
+De esta forma podemos afirmar nuestras hipótesis concluyendo que bbox implementa este endpoint, situado en el puerto 9090, de forma asincrónica, mientras que el endpoint antes estudiado, situado en el puerto 9091, se encuentra implementado de forma sincrónica con un total de 10 workers asignados.
 
 ### Comparación de resultados
 
-ACA PIDIERON QUE PONGAMOS UNA TABLA
+A continuación se presenta una tabla con los resultados obtenidos de este análisis realizado
+
+
