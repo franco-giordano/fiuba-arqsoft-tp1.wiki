@@ -47,7 +47,7 @@ En el siguiente gráfico se observa la tasa efectiva de generación de Artillery
 
 ![image](https://user-images.githubusercontent.com/43799596/168494259-95ca0ba3-055d-408d-869a-b45431048f61.png)
 
-Observamos que la tasa máxima de envío se estanca en 6.9 r/s, cuando la tasa máxima del caso ideal subió hasta 8 r/s. Esto nos quiere decir que el servidor ha comenzado a saturarse y Artillery está manteniendo la tasa de envío al máximo valor posible.
+Observamos que la tasa máxima de envío se estanca en 6.9 r/s, cuando la tasa máxima del caso ideal subió hasta 8 r/s. Esto nos quiere decir que el servidor ha comenzado a saturarse y Artillery está manteniendo la tasa de envío al máximo valor posible. Esto toma mayor evidencia cuando se compara el momento 17:09:20, en donde la cantidad de requests por segundo ideal desciende de su valor máximo de 8 a 5.8, sin embargo la curva de request enviadas se mantiene en 6.9, dando una idea de retraso de la segunda respecto a la primera.
 
 En el siguiente gráfico vemos la latencia de cada request enviada.
 
@@ -72,13 +72,13 @@ Sabemos que el punto de quiebre del sistema se producirá cuando la tasa de rece
 
 ![image](https://user-images.githubusercontent.com/43799596/168496875-23c18913-b33e-42fb-9e26-1af24504d779.png)
 
-En dicha relación, la tasa de recepción corresponde al punto de quiebre que hemos hayado, aproximadamente 6.7 r/s.
+En dicha relación, la tasa de recepción corresponde al punto de quiebre que hemos hayado, aproximadamente 6.75 r/s.
 
 La tasa de procesamiento por worker la podemos obtener a partir del dato de latencia del sistema, que resulto ser 1.47 s
 
 Por ende la estimación de la cantidad de workers es:
 
-![image](https://user-images.githubusercontent.com/43799596/168496892-829235a2-3c17-4477-a497-bad47d72ea16.png)
+![image](https://user-images.githubusercontent.com/43799596/168497041-940019c5-7fd9-40d2-8cd3-2c0138d06bda.png)
 
 
 ### Análisis para el endpoint asincrónico
