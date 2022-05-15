@@ -33,4 +33,8 @@ PRUEBA:
 
 ## Seccion 2 - Análisis de Bbox
 
+PRUEBA2: 
+
+![run-sync](https://user-images.githubusercontent.com/43799596/168492734-7c8570b8-a0bb-4836-ad7c-f79f90710310.png)
+
 
