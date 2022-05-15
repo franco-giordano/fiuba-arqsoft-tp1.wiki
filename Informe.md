@@ -53,7 +53,7 @@ En el siguiente gráfico vemos la latencia de cada request enviada.
 
 ![image](https://user-images.githubusercontent.com/43799596/168494361-bdfa6045-de5f-4836-8645-7cb94be65865.png)
 
-Observamos que bajo la primera fase del escenario, en la cuál se recibía baja carga, la latencia se mantuvo en un valor constante de 1.47ms.
+Observamos que bajo la primera fase del escenario, en la cuál se recibía baja carga, la latencia se mantuvo en un valor constante de 1.47 s.
 
 Sin embargo, a partir del instante 17:08:30 el p95 comienza a aumentar paulatinamente. Si observamos el gráfico de requests por segundo presentado anteriormente, veremos que en dicho instante la tasa de envío había aumentado a 6.6 req/seg.
 
