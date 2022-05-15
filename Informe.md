@@ -35,6 +35,6 @@ PRUEBA:
 
 PRUEBA2: 
 
-<iframe src="http://localhost/d-solo/arxIPammk/hardcoders?orgId=1&from=1652645134539&to=1652645390622&panelId=14" width="450" height="200" frameborder="0"></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/v_nhv6aY1Kg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 
