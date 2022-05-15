@@ -54,7 +54,9 @@ En el siguiente gráfico vemos la latencia de cada request enviada.
 ![image](https://user-images.githubusercontent.com/43799596/168494361-bdfa6045-de5f-4836-8645-7cb94be65865.png)
 
 Observamos que bajo la primera fase del escenario, en la cuál se recibía baja carga, la latencia se mantuvo en un valor constante de 1.47ms.
+
 Sin embargo, a partir del instante 17:08:30 el p95 comienza a aumentar paulatinamente. Si observamos el gráfico de requests por segundo presentado anteriormente, veremos que en dicho instante la tasa de envío había aumentado a 6.6 req/seg.
+
 Si continuamos observando este gráfico, vemos como la latencia comienza a aumentar aún más a medida que la tasa de envío sigue aumentando, por lo que podríamos afirmar que la tasa de atención de request máxima que soporta este endpoint se sitúa al rededor de los 6.6 a 6.9 req/seg. Veamos que este dato se corresponde con nuestra observación del gráfico de requests por segundo, en donde la tasa de envío alcanzaba un máximo de 6.9 r/s.
 
 Podemos estimar la cantidad de workers asignados a este endpoint de la siguiente forma
@@ -63,25 +65,20 @@ Podemos estimar la cantidad de workers asignados a este endpoint de la siguiente
 ![image](https://user-images.githubusercontent.com/43799596/168496767-975ac688-a525-4259-8eab-52275bb81b51.png)
 
 Veremos que, la tasa de procesamiento total del endpoint está relacionada con la tasa de procesamiento por worker y el número de workers asignados.
-$$
-\lambda _w = \lambda_p . W
-$$
+
+![image](https://user-images.githubusercontent.com/43799596/168496832-9c449cb6-1064-4181-9dac-f97e082b4ac5.png)
+
 Sabemos que el punto de quiebre del sistema se producirá cuando la tasa de recepción de requests supere a la tasa de procesamiento, por lo tanto podemos estimar la cantidad de workers del sistema de la siguiente forma:
 
+![image](https://user-images.githubusercontent.com/43799596/168496875-23c18913-b33e-42fb-9e26-1af24504d779.png)
 
-$$
-\lambda_i = \lambda_p \newline
-\lambda_i = \lambda_w . W \newline
-W = \frac{\lambda_i}{\lambda_w}
-$$
 En dicha relación, la tasa de recepción corresponde al punto de quiebre que hemos hayado, aproximadamente 6.7 r/s.
 
 La tasa de procesamiento por worker la podemos obtener a partir del dato de latencia del sistema, que resulto ser 1.47 s
 
 Por ende la estimación de la cantidad de workers es:
-$$
-W = \frac{6.7}{1/1.47} = 9.849 ≃ 10
-$$
+
+![image](https://user-images.githubusercontent.com/43799596/168496892-829235a2-3c17-4477-a497-bad47d72ea16.png)
 
 
 ### Análisis para el endpoint asincrónico
