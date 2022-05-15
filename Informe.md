@@ -49,6 +49,13 @@ En el siguiente gráfico se observa la tasa efectiva de generación de Artillery
 
 Observamos que la tasa máxima de envío se estanca en 6.9 r/s, cuando la tasa máxima del caso ideal subió hasta 8 r/s. Esto nos quiere decir que el servidor ha comenzado a saturarse y Artillery está manteniendo la tasa de envío al máximo valor posible.
 
+En el siguiente gráfico vemos la latencia de cada request enviada.
+
+![image](https://user-images.githubusercontent.com/43799596/168494361-bdfa6045-de5f-4836-8645-7cb94be65865.png)
+
+Observamos que bajo la primera fase del escenario, en la cuál se recibía baja carga, la latencia se mantuvo en un valor constante de 1.47ms.
+Sin embargo, a partir del instante 17:08:30 el p95 comienza a aumentar paulatinamente. Si observamos el gráfico de requests por segundo presentado anteriormente, veremos que en dicho instante la tasa de envío había aumentado a 6.6 req/seg.
+Si continuamos observando este gráfico, vemos como la latencia comienza a aumentar aún más a medida que la tasa de envío sigue aumentando, por lo que podríamos afirmar que la tasa de atención de request máxima que soporta este endpoint se sitúa al rededor de los 6.6 a 6.9 req/seg. Veamos que este dato 
 
 
 ### Análisis para el endpoint asincrónico
