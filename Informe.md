@@ -60,12 +60,8 @@ Si continuamos observando este gráfico, vemos como la latencia comienza a aumen
 Podemos estimar la cantidad de workers asignados a este endpoint de la siguiente forma
 
 
-$$
-\lambda _i: \text{Tasa de recepción de requests} \newline
-\lambda _p: \text{Tasa de procesamiento de requests del endpoint} \newline
-\lambda _w: \text{Tasa de procesamiento de requests de un worker del endpoint} \newline
-W: \text{Número de workers asignados al endpoint}
-$$
+<img src="http://www.sciweavers.org/tex2img.php?eq=%0A%5Clambda%20_i%3A%20%5Ctext%7BTasa%20de%20recepcion%20de%20requests%7D%0A%0A%5Clambda%20_p%3A%20%5Ctext%7BTasa%20de%20procesamiento%20de%20requests%20del%20endpoint%7D%0A%0A%5Clambda%20_w%3A%20%5Ctext%7BTasa%20de%20procesamiento%20de%20requests%20de%20un%20worker%20del%20endpoint%7D%0A%0AW%3A%20%5Ctext%7BNumero%20de%20workers%20asignados%20al%20endpoint%7D&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="\lambda _i: \text{Tasa de recepcion de requests}\lambda _p: \text{Tasa de procesamiento de requests del endpoint}\lambda _w: \text{Tasa de procesamiento de requests de un worker del endpoint}W: \text{Numero de workers asignados al endpoint}" width="558" height="79" />
+
 Veremos que, la tasa de procesamiento total del endpoint está relacionada con la tasa de procesamiento por worker y el número de workers asignados.
 $$
 \lambda _w = \lambda_p . W
@@ -95,7 +91,3 @@ $$
 ### Comparación de resultados
 
 ACA PIDIERON QUE PONGAMOS UNA TABLA
-
-
-
-
