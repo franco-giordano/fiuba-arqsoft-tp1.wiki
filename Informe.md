@@ -98,7 +98,7 @@ En el siguiente gráfico vemos la latencia de cada request enviada.
 
 ![latency-async](https://user-images.githubusercontent.com/43799596/168498487-b24a282a-3357-4556-81a1-00eea9f9a90c.png)
 
-Observamos que la latencia se mantuvo en un valor constante de 1.51 s a lo largo de toda la prueba, con pequeñas oscilaciones de unos pocos milisegundos, que coinciden con pequeños picos en la tasa de request por segundo enviadas.
+Observamos que la latencia se mantuvo en un valor constante de 1.52 s a lo largo de toda la prueba, con pequeñas oscilaciones de unos pocos milisegundos, que coinciden con pequeños picos en la tasa de request por segundo enviadas.
 
 Analizando los 3 gráficos es claro ver que este endpoint no tuvo mayor problema al procesar esta cantidad de request, mucho mayor a la utilizada para el análisis del endpoint anterior. 
 
