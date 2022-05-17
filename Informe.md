@@ -31,8 +31,30 @@ Este segundo punto sera a los **~550 requests/s**, donde definiremos el **punto 
 
 #### Load
 
-Tomando ambos puntos de referencia, probaremos ahora el comportamiento del endpoint cuando mantenemos una carga alta pero constante. 
+Tomando ambos puntos de referencia, probaremos ahora el comportamiento del endpoint cuando mantenemos una carga alta pero constante. Para ello, usaremos una configuracion como la siguiente:
+```yaml
+- name: Slow Ramp
+  duration: 45   # seconds
+  arrivalRate: 10
+  rampTo: 450
+- name: Plain Line
+  duration: 600  # seconds
+  arrivalRate: 450 # rps
+```
 
+Siendo que en el test anterior tuvimos un servicio degradado al lanzar entre 350 y 550 rps, mantendremos una carga constante de 450 rps durante 10 minutos para observar su comportamiento. A continuacion los resultados:
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/scenarios.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/latency.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/req-state.png?raw=true)
+
+Observamos algunas caracteristicas interesantes:
+- El servicio jamas lanzo errores, confirmando que si mantenemos menos de ~550rps podremos completar (eventualmente) nuestras peticiones con exito.
+- La latencia vario durante la prueba, pero de forma periodica y en disminucion.
+- La latencia se estabiliza pasadas las 23:59:00, sugiriendo que podra continuar soportando normalmente esta carga de forma indefinida.
+
+Basta con observar el uso de recursos para comprender la mejora en latencia del sistema:
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/resources.png?raw=true)
 
 # Seccion 2 - Análisis de Bbox
 
