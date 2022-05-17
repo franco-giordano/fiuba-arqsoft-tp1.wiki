@@ -1,10 +1,10 @@
-# Informe
+# Seccion 1 - Análisis de Endpoints Creados
 
-## Seccion 1 - Análisis de Endpoints Creados
+## Primer Caso - Un nodo
 
-### Primer Caso - Un nodo
+### Endpoint: /ping
 
-#### Endpoint: /ping
+#### Breakpoint
 
 Analizaremos primero este endpoint para descubrir las limitaciones del sistema. Al tomar un endpoint tan simple como este esperamos que sus resultados sirvan como una 'referencia maxima' para el resto de los endpoints: evidentemente /ping tendra mucho mejor performance que /sync, /async y /heavy.
 
@@ -12,24 +12,29 @@ Comenzamos con un breakpoint test para encontrar el punto de quiebre del mismo, 
 ```yaml
 phases:
   - name: Ramp
-    duration: 300
+    duration: 250 # seconds
     arrivalRate: 10
-    rampTo: 10000
+    rampTo: 1000
 ```
 
-Recordar que el plan no sera alcanzar los 10000 usuarios, sino cortar el test cuando se evidencien las fallas en el sistema. Luego de ejectuar una prueba durante 4 minutos aproximadamente, encontramos el punto:
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/1-breakpoint/ping/run2-cut1.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/1-breakpoint/ping/run2-cut2.png?raw=true)
+Recordar que el plan no sera alcanzar los 1000 usuarios, sino cortar el test cuando se evidencien las fallas en el sistema. Luego de ejectuar una prueba durante 3 minutos aproximadamente, encontramos el punto:
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/scenarios.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/latency.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/req-state.png?raw=true)
 
-Vemos primero que el servicio comienza a degradarse justo antes de las 20:05:00. Esto significa que /ping podra responder a las peticiones normalmente siempre y cuando tengamos menos de ~6.5K requests/s.
+Vemos primero que el servicio comienza a degradarse (empeorar su latencia) aproximadamente a las 23:10:15. Esto significa que **/ping podra responder a las peticiones normalmente (latencia menor a 20ms) siempre y cuando tengamos menos de ~350 requests/s**.
 
-Pasadas las 6.5K/s el tiempo de respuesta se eleva considerablemente, y obtenemos los primeros errores.
+Pasado este punto el sistema seguira respondiendo con una latencia menor a 500ms para un p95. Vemos luego que a las 23:11:15 la latencia comienza a aumentar considerablemente, lanzando sus primeros errores segundos despues.
 
-PRUEBA: 
+Este segundo punto sera a los **~550 requests/s**, donde definiremos el **punto de quiebre del endpoint ping**. 
 
-![breakpoint-async-req1](https://user-images.githubusercontent.com/43834276/168492352-3045ecf2-4105-4215-96b9-5c8aa6174160.png)
+#### Load
 
-## Seccion 2 - Análisis de Bbox
+Tomando ambos puntos de referencia, probaremos ahora el comportamiento del endpoint cuando mantenemos una carga alta pero constante. 
+
+
+# Seccion 2 - Análisis de Bbox
 
 De los resultados obtenidos en los análisis previos, observamos que uno de los endpoints de bbox tiene una baja tolerancia a un nivel medio de requests por segundo. Nuestra hipótesis es que dicho endpoint fue implementado de forma sincrónica con un número desconocido de threads. Al recibir una request, esta será asignada a algún thread libre el cuál se bloqueará en ella hasta poder dar una respuesta al cliente.
 
@@ -37,7 +42,7 @@ Relizaremos un estudio sobre ambos endpoints para caracterizarlos.
 El análisis comienza con un escenario que envía una request por segundo, con el objetivo de medir el tiempo de respuesta de ambos endpoints con baja carga.
 Luego, la carga comienza a aumentar de forma lineal hasta alcanzar unas 8 request por segundo, punto en el que observamos que el presunto endpoint sincrónico comenzaba a fatigarse.
 
-### Análisis para el endpoint sincrónico
+## Análisis para el endpoint sincrónico
 
 En el siguiente gráfico se observa la cantidad ideal de requests generadas por Artillery en función del tiempo. Es decir, en base al escenario propuesto cuántas requests deberían enviarse al servidor. 
 
@@ -80,7 +85,7 @@ Por ende la estimación de la cantidad de workers es:
 ![image](https://user-images.githubusercontent.com/43799596/168497041-940019c5-7fd9-40d2-8cd3-2c0138d06bda.png)
 
 
-### Análisis para el endpoint asincrónico
+## Análisis para el endpoint asincrónico
 
 Repetiremos el análisis para el endpoint que consideramos asincrónico, esta vez aumentando el número máximo de requests por segundo a enviar a un pico de 140 r/s con el objetivo de eliminar cualquier tipo de factor externo de los resultados obtenidos.
 
