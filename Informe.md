@@ -15,7 +15,7 @@
 
 Este endpoint simplemente responde con la cadena "Pong" ante cualquier request, sin hacer uso de ningun servicio externo como bbox. 
 
-#### Breakpoint
+#### Escenario: Breakpoint
 
 Analizaremos primero este endpoint para descubrir las limitaciones del sistema. Al tomar un endpoint tan simple como este esperamos que sus resultados sirvan como una 'referencia maxima' para el resto de los endpoints: evidentemente /ping tendra mucho mejor performance que /sync, /async y /heavy.
 
@@ -40,7 +40,7 @@ Pasado este punto el sistema seguira respondiendo con una latencia menor a 500ms
 
 Este segundo punto sera a los **~550 requests/s**, donde definiremos el **punto de quiebre del endpoint ping**. 
 
-#### Load
+#### Escenario: Load
 
 Tomando ambos puntos de referencia, probaremos ahora el comportamiento del endpoint cuando mantenemos una carga alta pero constante. Para ello, usaremos una configuracion como la siguiente:
 ```yaml
@@ -72,7 +72,7 @@ Notamos que el Nodo 1 (nuestra aplicacion) consume cada vez mas memoria RAM hast
 
 Habiendo estudiado el punto de quiebre y la latencia para cargas prolongadas, probaremos ahora con cargas breves pero intensas.
 
-#### Spike
+#### Escenario: Spike
 
 Sabemos que el servicio de ping se degrada pasados los 350rps y rompe pasados los 550rps. Para testearlo con cargas breves, usaremos un test como el siguiente:
 ```yaml
@@ -144,7 +144,7 @@ Estudiamos asi el comportamiento del endpoint ping bajo distintas cargas y escen
 
 Este endpoint, ante una request, envia una peticion a `http://bbox:9091` y devuelve su resultado. De pruebas anteriores se dedujo que el puerto `9091` corresponde al servicio de espera sincronico de bbox, por lo que se adopto esta nomenclatura para nuestra aplicacion en Node.JS
 
-#### Breakpoint
+#### Escenario: Breakpoint
 
 Al igual que antes, comenzaremos con una carga lineal incremental para determinar el punto de quiebre del sistema. Siendo un endpoint mas sensible, incrementaremos la carga mas suavemente:
 ```yaml
@@ -167,7 +167,7 @@ Vemos ademas que **en condiciones normales (<6 rps) nuestro endpoint /sync dara 
 
 Estudiaremos ahora el comportamiento antes cargas de larga duracion.
 
-#### Load
+#### Escenario: Load
 
 A fin de testear el umbral de 6-7 rps, diseñaremos un test como el siguiente:
 ```yaml
@@ -195,6 +195,29 @@ Por lo que concluimos:
 - En cuanto alcanzamos 7rps, las requests se comienzan a acumular, la latencia comienza a subir y eventualmente lanza errores sin señales de recuperacion.
 - No parece haber un punto donde el sistema degrade su servicio pero continue atendiendo sin errores, como si pasaba en /ping.
 
+### Endpoint: /async
+
+#### Escenario: Breakpoint
+
+COMPLETAR
+
+#### Escenario: Load
+
+COMPLETAR
+
+#### Escenario: Spike
+
+COMPLETAR
+
+#### Escenario: Endurance
+
+COMPLETAR
+
+### Endpoint: /heavy
+
+#### Escenario: Breakpoint
+
+(ACLARAR QUE NO TIENE SENTIDO ANALIZAR OTROS ESCENARIOS, ROMPE MUY RAPIDO)
 
 # Seccion 2 - Análisis de Bbox
 
