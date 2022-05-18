@@ -2,6 +2,8 @@
 
 ### Un Nodo
 
+#### [Introducción y Arquitectura](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-la-aplicaci%C3%B3n-NodeApp-sin-replicaci%C3%B3n)
+
 #### [Un Nodo | ping](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-ping)
 
 #### [Un Nodo | sync](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-sync)
