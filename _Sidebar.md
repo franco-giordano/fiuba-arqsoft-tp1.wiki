@@ -16,6 +16,14 @@
 
 #### [Introducción y Arquitectura](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-la-aplicaci%C3%B3n-NodeApp-con-replicaci%C3%B3n)
 
+#### [Múltiples Nodos | ping](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-ping)
+
+#### [Múltiples Nodos | sync](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-sync)
+
+#### [Múltiples Nodos | async](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-async)
+
+#### [Múltiples Nodos | heavy](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-heavy)
+
 # Sección 2
 
 #### [Análisis de Bbox](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-Bbox)
