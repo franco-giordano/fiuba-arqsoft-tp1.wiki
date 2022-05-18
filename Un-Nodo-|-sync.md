@@ -23,8 +23,8 @@ Al igual que antes, comenzaremos con una carga lineal incremental para determina
 Vemos ahora los resultados:
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/scenarios.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/req-state.png?raw=true)
 
 Viendo el grafico de Requests por Segundo resulta evidente que **el endpoint soportara hasta 6.5-7 rps aproximadamente**. Luego de unos segundos de mantener este throughput comenzamos a tener los primeros errores, sin señales de recuperacion.
@@ -52,8 +52,8 @@ A fin de testear el umbral de 6-7 rps, diseñaremos un test como el siguiente:
 Obtenemos los resultados:
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/scenarios.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/req-state.png?raw=true)
 
 Por lo que concluimos:
@@ -106,8 +106,8 @@ arrivalRate: 2
 Vemos una configuracion similar al que teniamos en ping: un primer spike breve de 7rps, un segundo spike breve de 14rps, y un ultimo mas largo de 14rps. Notar que tendremos dos cooldowns al final, uno de 3rps y otro de 2rps, que resultan evidentes cuando vemos los resultados:
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/sync/scenarios.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/sync/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/sync/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/sync/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/sync/req-state.png?raw=true)
 
 Descubrimos que:

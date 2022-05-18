@@ -15,20 +15,17 @@ Comenzamos realizando una carga lineal incrementar para determinar el punto de q
 
 ```yaml
 phases:
-    - name: Ramp
-      duration: 400   # seconds
-      arrivalRate: 10
-      rampTo: 1100
+  - name: Ramp
+    duration: 400   # seconds
+    arrivalRate: 10
+    rampTo: 1100
 ```
 
 Si bien no se esperaba llegar a las 1100 request/s, la intención de este test es detectar en qué situación comienza a fallar el endpoint y cuándo falla completamente.
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/breakpoint/async/async%20breakpoint/breakpoint-async-req1.png)
-
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/breakpoint/async/async%20breakpoint/breakpoint-async-req2.png)
-
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/breakpoint/async/async%20breakpoint/breakpoint-async-req3.png)
-
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/breakpoint/async/async%20breakpoint/breakpoint-async-req4.png)
 
 Podemos ver que el servicio empieza a degradarse a partir de las 450 requests/s, donde comienza a subir la latencia del p95 y también comienzan a aparecer los primeros errores.
@@ -39,15 +36,23 @@ Con este análisis, podemos concluir que el punto de quiebre está alrededor de 
 
 ### Escenario: Load
 
-COMPLETAR
+Conociendo que la aplicación comienza a tener fallas a los, aproximadamente, 450 requests/s, entonces se realizará un test de carga alcanzando y manteniendo 400 requests/s. Para ello, utilizaremos la siguiente configuración:
+
+```yaml
+phases:
+  - name: Ramp
+    duration: 60   # seconds
+    arrivalRate: 1
+    rampTo: 400
+  - name: Plain Line
+    duration: 360
+    arrivalRate: 400
+```
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/load/async/async%20load/load-async-req1.png)
-
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/load/async/async%20load/load-async-req2.png)
-
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/load/async/async%20load/load-async-req3.png)
-
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/load/async/async%20load/load-async-req4.png)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3e334dc36081fb4fa942c2879da10961edde6b55/perf/results/single-node/load/async/async%20load/load-async-req4.png)
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/load/async/async%20load/load-async-res.png)
 
@@ -56,11 +61,8 @@ COMPLETAR
 COMPLETAR
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-req1.png)
-
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-req2.png)
-
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-req3.png)
-
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-req4.png)
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-res.png)

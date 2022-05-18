@@ -24,8 +24,8 @@ phases:
 
 Recordar que el plan no sera alcanzar los 1000 usuarios, sino cortar el test cuando se evidencien las fallas en el sistema. Luego de ejectuar una prueba durante 3 minutos aproximadamente, encontramos el punto:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/scenarios.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/ping/req-state.png?raw=true)
 
 Vemos primero que el servicio comienza a degradarse (empeorar su latencia) aproximadamente a las 23:10:15. Esto significa que **/ping podra responder a las peticiones normalmente (latencia menor a 20ms) siempre y cuando tengamos menos de ~350 requests/s**.
@@ -49,8 +49,8 @@ Tomando ambos puntos de referencia, probaremos ahora el comportamiento del endpo
 
 Siendo que en el test anterior tuvimos un servicio degradado al lanzar entre 350 y 550 rps, mantendremos una carga constante de 450 rps durante 10 minutos para observar su comportamiento. A continuacion los resultados:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/scenarios.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/req-state.png?raw=true)
 
 Observamos algunas caracteristicas interesantes:
@@ -112,8 +112,8 @@ Sabemos que el servicio de ping se degrada pasados los 350rps y rompe pasados lo
 De esta forma, tendremos un breve pico de 500rps, un breve pico de 650rps, y un largo pico de 650rps, todos separados por cooldowns de 300rps. A continuacion, los resultados:
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/scenarios.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/req-state.png?raw=true)
 
 _Nota: Graphite reporta incorrectamente los errores entre los puntos A y B, y pasado el punto C. En estos intervalos Artillery informa que no hubo ningun error, pero Graphite arrastra el ultimo valor no nulo. Asi, los unicos errores fueron durante ambos picos de 650rps._
