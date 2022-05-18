@@ -4,6 +4,17 @@
 
 ### Endpoint: /ping
 
+<details>
+  <summary>Caracteristicas de la PC</summary>
+  
+  Las pruebas a continuacion se realizaron con una Notebook de las siguientes caracteristicas:
+  - Intel i7-8550U, 4 cores, 2 threads/core
+  - 8gb RAM
+  - Pop!_OS 22.04
+</details>
+
+Este endpoint simplemente responde con la cadena "Pong" ante cualquier request, sin hacer uso de ningun servicio externo como bbox. 
+
 #### Breakpoint
 
 Analizaremos primero este endpoint para descubrir las limitaciones del sistema. Al tomar un endpoint tan simple como este esperamos que sus resultados sirvan como una 'referencia maxima' para el resto de los endpoints: evidentemente /ping tendra mucho mejor performance que /sync, /async y /heavy.
@@ -52,9 +63,138 @@ Observamos algunas caracteristicas interesantes:
 - El servicio jamas lanzo errores, confirmando que si mantenemos menos de ~550rps podremos completar (eventualmente) nuestras peticiones con exito.
 - La latencia vario durante la prueba, pero de forma periodica y en disminucion.
 - La latencia se estabiliza pasadas las 23:59:00, sugiriendo que podra continuar soportando normalmente esta carga de forma indefinida.
+- Una vez estabilizada, la latencia ronda los 100ms p50, y 400ms p95.
 
-Basta con observar el uso de recursos para comprender la mejora en latencia del sistema:
+Siendo que el sistema operativo asigna dinamicamente los recursos a los contenedores, atribuiremos a este ajuste como el causante de los patrones "sinusoidales" de la latencia. Viendo los recursos usados por el sistema:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/ping/resources.png?raw=true)
+
+Notamos que el Nodo 1 (nuestra aplicacion) consume cada vez mas memoria RAM hasta estabilizarse en ~70MiB.
+
+Habiendo estudiado el punto de quiebre y la latencia para cargas prolongadas, probaremos ahora con cargas breves pero intensas.
+
+#### Spike
+
+Sabemos que el servicio de ping se degrada pasados los 350rps y rompe pasados los 550rps. Para testearlo con cargas breves, usaremos un test como el siguiente:
+```yaml
+- name: Slow Ramp
+  duration: 10    # seconds
+  arrivalRate: 1
+  rampTo: 300
+- name: Plain Line
+  duration: 45
+  arrivalRate: 300
+- name: Soft Spike
+  duration: 5     # seconds
+  arrivalRate: 300
+  rampTo: 500
+- name: Soft Spike Plateau
+  duration: 25
+  arrivalRate: 500
+- name: Cooldown 1
+  duration: 100
+  arrivalRate: 300
+- name: Strong Spike
+  duration: 5     # seconds
+  arrivalRate: 300
+  rampTo: 650
+- name: Strong Spike Plateau
+  duration: 25
+  arrivalRate: 650
+- name: Cooldown 2
+  duration: 70
+  arrivalRate: 300
+- name: Strong Long Spike
+  duration: 5     # seconds
+  arrivalRate: 300
+  rampTo: 650
+- name: Strong Long Spike Plateau
+  duration: 60
+  arrivalRate: 650
+- name: Cooldown 3
+  duration: 100
+  arrivalRate: 300
+```
+
+De esta forma, tendremos un breve pico de 500rps, un breve pico de 650rps, y un largo pico de 650rps, todos separados por cooldowns de 300rps. A continuacion, los resultados:
+
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/scenarios.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/latency.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/ping/req-state.png?raw=true)
+
+_Nota: Graphite reporta incorrectamente los errores entre los puntos A y B, y pasado el punto C. En estos intervalos Artillery informa que no hubo ningun error, pero Graphite arrastra el ultimo valor no nulo. Asi, los unicos errores fueron durante ambos picos de 650rps._
+
+Vemos algunos puntos interesantes:
+- Con un breve pico de 500rps el servicio se degrada, no lanza errores, pero se recupera rapidamente.
+- Con 650rps obtenemos los primeros errores, pero tambien se recupera rapidamente.
+- Finalmente, con un largo pico de 650rps, obtenemos un gran porcentaje de errores pero el sistema se recupera a la brevedad.
+
+Estudiamos asi el comportamiento del endpoint ping bajo distintas cargas y escenarios, utilizando siempre un unico nodo. Continuaremos con el analisis del endpoint /sync, y compararemos los resultados con distintas configuraciones de hardware mas adelante.
+
+### Endpoint - /sync
+
+<details>
+  <summary>Caracteristicas de la PC</summary>
+  
+  Las pruebas a continuacion se realizaron con una Notebook de las siguientes caracteristicas:
+  - Intel i7-8550U, 4 cores, 2 threads/core
+  - 8gb RAM
+  - Pop!_OS 22.04
+</details>
+
+Este endpoint, ante una request, envia una peticion a `http://bbox:9091` y devuelve su resultado. De pruebas anteriores se dedujo que el puerto `9091` corresponde al servicio de espera sincronico de bbox, por lo que se adopto esta nomenclatura para nuestra aplicacion en Node.JS
+
+#### Breakpoint
+
+Al igual que antes, comenzaremos con una carga lineal incremental para determinar el punto de quiebre del sistema. Siendo un endpoint mas sensible, incrementaremos la carga mas suavemente:
+```yaml
+- name: Slow Ramp
+  duration: 300   # seconds
+  arrivalRate: 1
+  rampTo: 100
+```
+
+Vemos ahora los resultados:
+
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/scenarios.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/latency.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/req-state.png?raw=true)
+
+Viendo el grafico de Requests por Segundo resulta evidente que **el endpoint soportara hasta 6.5-7 rps aproximadamente**. Luego de unos segundos de mantener este throughput comenzamos a tener los primeros errores, sin señales de recuperacion.
+
+Vemos ademas que **en condiciones normales (<6 rps) nuestro endpoint /sync dara 1.47 segundos de latencia** como mediana, lo cual esta claramente relacionado con los timeouts de bbox.
+
+Estudiaremos ahora el comportamiento antes cargas de larga duracion.
+
+#### Load
+
+A fin de testear el umbral de 6-7 rps, diseñaremos un test como el siguiente:
+```yaml
+- name: Slow Ramp
+  duration: 45   # seconds
+  arrivalRate: 1
+  rampTo: 6
+- name: Plain Line
+  duration: 100
+  arrivalRate: 6 # Artillery no acepta numeros decimales (ej. 6.5)
+- name: Heavy Plain Line
+  duration: 600
+  arrivalRate: 7
+```
+
+Obtenemos los resultados:
+
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/scenarios.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/latency.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/req-state.png?raw=true)
+
+Por lo que concluimos:
+- Salvo por un pequeño estres al comienzo, el endpoint soporta sin problemas una carga de 6rps por largos periodos de tiempo.
+- En cuanto alcanzamos 7rps, las requests se comienzan a acumular, la latencia comienza a subir y eventualmente lanza errores sin señales de recuperacion.
+- No parece haber un punto donde el sistema degrade su servicio pero continue atendiendo sin errores, como si pasaba en /ping.
+
 
 # Seccion 2 - Análisis de Bbox
 
