@@ -6,7 +6,9 @@
 
 [Ver aqui](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-ping)
 
-### Endpoint - /sync
+### Endpoint: /sync
+
+[Ver aqui](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-sync)
 
 ### Endpoint: /async
 
