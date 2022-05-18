@@ -9,7 +9,7 @@
 
 Este endpoint simplemente responde con la cadena "Pong" ante cualquier request, sin hacer uso de ningun servicio externo como bbox. 
 
-#### Escenario: Breakpoint
+### Escenario: Breakpoint
 
 Analizaremos primero este endpoint para descubrir las limitaciones del sistema. Al tomar un endpoint tan simple como este esperamos que sus resultados sirvan como una 'referencia maxima' para el resto de los endpoints: evidentemente /ping tendra mucho mejor performance que /sync, /async y /heavy.
 
@@ -34,7 +34,7 @@ Pasado este punto el sistema seguira respondiendo con una latencia menor a 500ms
 
 Este segundo punto sera a los **~550 requests/s**, donde definiremos el **punto de quiebre del endpoint ping**. 
 
-#### Escenario: Load
+### Escenario: Load
 
 Tomando ambos puntos de referencia, probaremos ahora el comportamiento del endpoint cuando mantenemos una carga alta pero constante. Para ello, usaremos una configuracion como la siguiente:
 ```yaml
@@ -66,7 +66,7 @@ Notamos que el Nodo 1 (nuestra aplicacion) consume cada vez mas memoria RAM hast
 
 Habiendo estudiado el punto de quiebre y la latencia para cargas prolongadas, probaremos ahora con cargas breves pero intensas.
 
-#### Escenario: Spike
+### Escenario: Spike
 
 Sabemos que el servicio de ping se degrada pasados los 350rps y rompe pasados los 550rps. Para testearlo con cargas breves, usaremos un test como el siguiente:
 ```yaml
