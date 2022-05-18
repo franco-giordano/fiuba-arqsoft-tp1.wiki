@@ -1,5 +1,3 @@
-### Endpoint: /async
-
 <details>
   <summary>Caracteristicas de la PC</summary>
   
@@ -9,7 +7,7 @@
   - Linux Mint 20.1
 </details>
 
-#### Escenario: Breakpoint
+### Escenario: Breakpoint
 
 COMPLETAR
 
@@ -23,7 +21,7 @@ COMPLETAR
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/breakpoint/async/async%20breakpoint/breakpoint-async-res.png)
 
-#### Escenario: Load
+### Escenario: Load
 
 COMPLETAR
 
@@ -37,7 +35,7 @@ COMPLETAR
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/load/async/async%20load/load-async-res.png)
 
-#### Escenario: Spike
+### Escenario: Spike
 
 COMPLETAR
 
