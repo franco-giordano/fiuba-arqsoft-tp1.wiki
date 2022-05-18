@@ -1,5 +1,3 @@
-### Endpoint: /heavy
-
 <details>
   <summary>Caracteristicas de la PC</summary>
   
@@ -9,7 +7,7 @@
   - Linux Mint 20.1
 </details>
 
-#### Escenario: Breakpoint
+### Escenario: Breakpoint
 
 (ACLARAR QUE NO TIENE SENTIDO ANALIZAR OTROS ESCENARIOS, ROMPE MUY RAPIDO)
 
