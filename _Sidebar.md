@@ -1,6 +1,6 @@
 # Sección 1
 
-## Un Nodo
+### Un Nodo
 
 #### [Un Nodo | ping](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-ping)
 
@@ -10,7 +10,7 @@
 
 #### [Un nodo | heavy](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-nodo-%7C-heavy)
 
-## Múltiples Nodos
+### Múltiples Nodos
 
 # Sección 2
 
