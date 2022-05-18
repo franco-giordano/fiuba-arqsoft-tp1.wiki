@@ -1,39 +1,3 @@
-# Seccion 1 - Análisis de Endpoints Creados
-
-## Primer Caso - Un nodo
-
-### Endpoint: /ping
-
-[Ver aqui](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-ping)
-
-### Endpoint: /sync
-
-[Ver aqui](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-sync)
-
-### Endpoint: /async
-
-#### Escenario: Breakpoint
-
-COMPLETAR
-
-#### Escenario: Load
-
-COMPLETAR
-
-#### Escenario: Spike
-
-COMPLETAR
-
-#### Escenario: Endurance
-
-COMPLETAR
-
-### Endpoint: /heavy
-
-#### Escenario: Breakpoint
-
-(ACLARAR QUE NO TIENE SENTIDO ANALIZAR OTROS ESCENARIOS, ROMPE MUY RAPIDO)
-
 # Seccion 2 - Análisis de Bbox
 
 De los resultados obtenidos en los análisis previos, observamos que uno de los endpoints de bbox tiene una baja tolerancia a un nivel medio de requests por segundo. Nuestra hipótesis es que dicho endpoint fue implementado de forma sincrónica con un número desconocido de threads. Al recibir una request, esta será asignada a algún thread libre el cuál se bloqueará en ella hasta poder dar una respuesta al cliente.
