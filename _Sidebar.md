@@ -24,6 +24,10 @@
 
 #### [Múltiples Nodos | heavy](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-heavy)
 
+### Conclusiones
+
+#### [Conclusiones](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Conclusiones)
+
 # Sección 2
 
 #### [Análisis de Bbox](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-Bbox)
