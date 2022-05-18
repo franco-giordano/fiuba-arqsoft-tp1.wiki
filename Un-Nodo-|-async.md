@@ -68,11 +68,61 @@ En el nodo de nginx podemos observar un comportamiento similar en el consumo de 
 
 ### Escenario: Spike
 
-COMPLETAR
+Como sabemos que el servicio de async rompe aproximadamente pasados a los 450 requests/s, haremos un test con cortas pero agresivas cargas para analizar cómo se comporta y cómo se estabiliza ante dichas situaciones. Para eso, utilizaremos la siguiente configuración:
+
+```yaml
+phases:
+  - name: Ramp
+    duration: 60   # seconds
+    arrivalRate: 1
+    rampTo: 300
+  - name: RampSpike
+    duration: 20
+    arrivalRate: 300
+    rampTo: 600
+  - name: Spike
+    duration: 30
+    arrivalRate: 600
+  - name: Ramp
+    duration: 10
+    arrivalRate: 500
+  - name: Ramp
+    duration: 10
+    arrivalRate: 400
+  - name: Plain
+    duration: 180
+    arrivalRate: 300
+  - name: RampSpike
+    duration: 20
+    arrivalRate: 300
+    rampTo: 800
+  - name: Spike
+    duration: 30
+    arrivalRate: 800
+  - name: Ramp
+    duration: 10
+    arrivalRate: 600
+  - name: Ramp
+    duration: 10
+    arrivalRate: 400
+  - name: Plain
+    duration: 240
+    arrivalRate: 300
+```
+
+La idea es generar un primer pico de 600 requests por segundo durante 30 segundos y luego bajar hacia 300 durante 3 minutos para analizar la estabilización.
+
+Luego se analizará el mismo caso pero para un pico de 800 requests por segundo durante 30 segundos. Se dejará estabilizar el sistema durante 4 minutos.
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-req1.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-req2.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-req3.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-req4.png)
 
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/803f6c5f5097c1927bb56877893169f64cfebfeb/perf/results/single-node/spike/async/async%20spike/spike-async-res.png)
+Se puede observar dos picos:
+
+- En el primer caso se alcanzan rápidamente los 600 requests por segundo y comienza a fallar el sistema. Fallan aproximadamente el 50% de los requests, la latencia en p95 crece de 2 a 9 segundos y la latencia en p50 crece de 2 a 7 segundos, un poco menor a la de p95. Al bajar la cantidad de requests por segundo el sistema logra estabilizarse rápidamente, consiguiendo volver al mismo estado que tenía antes del pico.
+
+- En el segundo se alcanzan los 800 escenarios creados, pero solo 700 requests por segundo son recibidas. En este caso tanto la latencia en p95 como en p50 se disparan a los 10 segundos, y el número de errores crece al 100% de los casos rápidamente. Se puede observar que la cantidad de requests recibidas pasa de 700 a 0. Una vez que se baja la carga, el sistema logra estabilizarse nuevamente.
+
+Este escenario muestra que el sistema puede romperse completamente en grandes picos como el segundo, pero aún así puede lograr recomponerse si se estabiliza la carga.
