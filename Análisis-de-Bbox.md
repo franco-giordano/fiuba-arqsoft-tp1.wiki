@@ -30,15 +30,22 @@ Si continuamos observando este gráfico, vemos como la latencia comienza a aumen
 
 Podemos estimar la cantidad de workers asignados a este endpoint de la siguiente forma
 
-![image](https://user-images.githubusercontent.com/43799596/168496767-975ac688-a525-4259-8eab-52275bb81b51.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/43799596/168496767-975ac688-a525-4259-8eab-52275bb81b51.png" />
+</p>
 
 Veremos que, la tasa de procesamiento total del endpoint está relacionada con la tasa de procesamiento por worker y el número de workers asignados.
 
-![image](https://user-images.githubusercontent.com/43799596/168496832-9c449cb6-1064-4181-9dac-f97e082b4ac5.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/43799596/168496832-9c449cb6-1064-4181-9dac-f97e082b4ac5.png" />
+</p>
 
 Sabemos que el punto de quiebre del sistema se producirá cuando la tasa de recepción de requests supere a la tasa de procesamiento, por lo tanto podemos estimar la cantidad de workers del sistema de la siguiente forma:
 
-![image](https://user-images.githubusercontent.com/43799596/168496875-23c18913-b33e-42fb-9e26-1af24504d779.png)
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/43799596/168496875-23c18913-b33e-42fb-9e26-1af24504d779.png" />
+</p>
+
 
 En dicha relación, la tasa de recepción corresponde al punto de quiebre que hemos hayado, aproximadamente 6.75 r/s.
 
@@ -46,8 +53,9 @@ La tasa de procesamiento por worker la podemos obtener a partir del dato de late
 
 Por ende la estimación de la cantidad de workers es:
 
-![image](https://user-images.githubusercontent.com/43799596/168497041-940019c5-7fd9-40d2-8cd3-2c0138d06bda.png)
-
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/43799596/168497041-940019c5-7fd9-40d2-8cd3-2c0138d06bda.png" />
+</p>
 
 ## Análisis para el endpoint asincrónico
 
