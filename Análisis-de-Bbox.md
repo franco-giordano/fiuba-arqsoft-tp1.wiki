@@ -87,5 +87,5 @@ A continuación se presenta una tabla con los resultados obtenidos de este anál
 
 | Puerto | Implementacion | Latencia (baja carga) | Cantidad de Workers  o  Event Loops | Punto de Quiebre    |
 |--------|----------------|-----------------------|:-----------------------------------:|---------------------|
-| 9090   | Asincrónica    | 1.52 seg              | Desconocido                         | SACAR DE LA PARTE 1 |
+| 9090   | Asincrónica    | 1.52 seg              | Desconocido                         |     450 req/seg     |
 | 9091   | Sincrónica     | 1.47 seg              | 10                                  | 6.6 - 6.9 req/seg   |
