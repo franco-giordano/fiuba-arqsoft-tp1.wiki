@@ -10,7 +10,7 @@
 
 Este endpoint, ante una request, envia una peticion a `http://bbox:9091` y devuelve su resultado. De pruebas anteriores se dedujo que el puerto `9091` corresponde al servicio de espera sincronico de bbox, por lo que se adopto esta nomenclatura para nuestra aplicacion en Node.JS
 
-#### Escenario: Breakpoint
+### Escenario: Breakpoint
 
 Al igual que antes, comenzaremos con una carga lineal incremental para determinar el punto de quiebre del sistema. Siendo un endpoint mas sensible, incrementaremos la carga mas suavemente:
 ```yaml
@@ -33,7 +33,7 @@ Vemos ademas que **en condiciones normales (<6 rps) nuestro endpoint /sync dara 
 
 Estudiaremos ahora el comportamiento antes cargas de larga duracion.
 
-#### Escenario: Load
+### Escenario: Load
 
 A fin de testear el umbral de 6-7 rps, diseñaremos un test como el siguiente:
 ```yaml
@@ -61,7 +61,7 @@ Por lo que concluimos:
 - En cuanto alcanzamos 7rps, las requests se comienzan a acumular, la latencia comienza a subir y eventualmente lanza errores sin señales de recuperacion.
 - No parece haber un punto donde el sistema degrade su servicio pero continue atendiendo sin errores, como si pasaba en /ping.
 
-#### Escenario: Spike
+### Escenario: Spike
 
 Finalmente, probaremos si el endpoint puede recuperarse ante cargas breves e intensas. Para ello usaremos una configuracion del estilo:
 ```yaml
