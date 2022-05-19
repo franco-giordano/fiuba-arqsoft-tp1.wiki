@@ -36,7 +36,7 @@ Podemos estimar la cantidad de workers asignados a este endpoint de la siguiente
 Veremos que, la tasa de procesamiento total del endpoint está relacionada con la tasa de procesamiento por worker y el número de workers asignados.
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/43799596/168496832-9c449cb6-1064-4181-9dac-f97e082b4ac5.png" />
+  <img src="https://user-images.githubusercontent.com/43799596/169391209-7a5ac7d5-a75c-42ea-aa11-66eef071c027.png" />
 </p>
 
 Sabemos que el punto de quiebre del sistema se producirá cuando la tasa de recepción de requests supere a la tasa de procesamiento, por lo tanto podemos estimar la cantidad de workers del sistema de la siguiente forma:
