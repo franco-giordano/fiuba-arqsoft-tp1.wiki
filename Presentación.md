@@ -5,16 +5,20 @@ La presente wiki presenta los resultados de las investigaciones para el primer t
 # Metodologia
 
 Dejamos algunos puntos a considerar sobre la forma en que se realizaron las pruebas de carga:
-- Algunas pruebas se realizaron en distintas computadoras de distintos integrantes del equipo. Por ello, al comienzo de cada test, se indican las caracteristicas de la PC donde se ejecutaron las pruebas.
-- Todas las pruebas se realizaron sobre la misma computadora que corria los servicios. (es decir, docker-compose + artillery en la misma PC)
-- Se dividio el analisis segun cada endpoint, dado que cada uno presenta una naturaleza muy distinta.
-- En todos los casos, las pruebas simularon multiples usuarios siempre accediendo al mismo endpoint.
-- En general, se realizaron pruebas breakpoint, load y spike, que ejemplificamos con una imagen a continuacion:
+
+- Algunas pruebas se realizaron en distintas computadoras de distintos integrantes del equipo. Por ello, al comienzo de cada test, se indican las características de la PC donde se ejecutaron las pruebas.
+- Todas las pruebas se realizaron sobre la misma computadora que corría los servicios. (es decir, docker-compose + artillery en la misma PC)
+- Se dividió el análisis según cada endpoint, dado que cada uno presenta una naturaleza muy distinta.
+- En todos los casos, las pruebas simularon múltiples usuarios siempre accediendo al mismo endpoint.
+- En general, se realizaron pruebas breakpoint, load y spike, que ejemplificamos con una imagen a continuación:
+
 ![index](https://user-images.githubusercontent.com/31712363/169377386-228a79ed-a34e-4b40-b0c7-574cebbfaca1.jpg)
+
 - El objetivo y flujo de trabajo en general, para un endpoint en particular, fue:
+
   - Encontrar puntos de quiebre y 'valores interesantes' con un breakpoint test.
   - Entender como el sistema reacciona ante cargas altas durante un largo periodo de tiempo, con un load test.
-  - Entender si el sistema, ante una carga breve e intensa, puede recuperarse automaticamente y en cuanto tiempo, con un spike test.
+  - Entender si el sistema, ante una carga breve e intensa, puede recuperarse automáticamente y en cuanto tiempo, con un spike test.
 
 ---
 
