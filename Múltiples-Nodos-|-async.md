@@ -59,3 +59,57 @@ Se puede analiar si el comportamiento cambia en cuanto al uso de recursos:
 Se puede notar un decrecimiento en el uso de cpu y un crecimiento en el uso de memoria, al igual que en el caso de nodo único. Lo que si se puede observar es un menor porcentaje en el pico máximo gracias a la distribución de carga. Lo mismo ocurre con el uso de la memoria.
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-res2.png)
+
+Donde sí se ve un cambio es en el uso de recursos de nginx, donde no se observa ese comportamiento oscilante como en el anterior caso.
+
+Por lo tanto, se puede concluir que en este escenario el comportamiento es el mismo, pero el uso de recursos cambia, ya que se distribuye la carga.
+
+### Escenario: Spike
+
+Por la similitud del escenario breakpoint, se tomó el mismo escenario para el de spike:
+
+```yaml
+phases:
+  - name: Ramp
+    duration: 60   # seconds
+    arrivalRate: 1
+    rampTo: 300
+  - name: RampSpike
+    duration: 20
+    arrivalRate: 300
+    rampTo: 600
+  - name: Spike
+    duration: 30
+    arrivalRate: 600
+  - name: Ramp
+    duration: 10
+    arrivalRate: 500
+  - name: Ramp
+    duration: 10
+    arrivalRate: 400
+  - name: Plain
+    duration: 180
+    arrivalRate: 300
+  - name: RampSpike
+    duration: 20
+    arrivalRate: 300
+    rampTo: 800
+  - name: Spike
+    duration: 30
+    arrivalRate: 800
+  - name: Ramp
+    duration: 10
+    arrivalRate: 600
+  - name: Ramp
+    duration: 10
+    arrivalRate: 400
+  - name: Plain
+    duration: 240
+    arrivalRate: 300
+```
+Resultados:
+
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/spike/async/async%20spike/spike-async-req1.png)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/spike/async/async%20spike/spike-async-req2.png)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/spike/async/async%20spike/spike-async-req3.png)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/spike/async/async%20spike/spike-async-req4.png)
