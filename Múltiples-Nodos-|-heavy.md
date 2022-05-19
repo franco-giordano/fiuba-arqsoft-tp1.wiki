@@ -1,7 +1,7 @@
 <details>
-  <summary>Caracteristicas de la PC</summary>
+  <summary>Características de la PC</summary>
   
-  Las pruebas a continuacion se realizaron con una computadora de las siguientes caracteristicas:
+  Las pruebas a continuacion se realizaron con una computadora de las siguientes características:
   - Intel i7-8700, 6 cores, 2 threads/core
   - 16gb RAM
   - Linux Mint 20.1
