@@ -31,3 +31,5 @@ A continuación, se muestran las métricas de recursos:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/0cf0323e9a786a9185ecee8d39fc1b89b9aaa06c/perf/results/multinode/breakpoint/heavy/heavy%20breakpoint/breakpoint-heavy-res.png)
 
 En este caso se puede observar un 100% de uso de cpu en los 3 nodos. Esto muestra que los 3 nodos están efectivamente procesando la request. Aún así, con 3 nodos no es capaz de procesar continuamente pedidos.
+
+Al igual que en el anterior caso, no se procederá a realizar distintos escenarios dado que no tiene sentido para este endpoint.
