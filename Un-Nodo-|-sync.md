@@ -1,18 +1,19 @@
 
 <details>
-  <summary>Caracteristicas de la PC</summary>
+  <summary>Características de la PC</summary>
   
-  Las pruebas a continuacion se realizaron con una Notebook de las siguientes caracteristicas:
+  Las pruebas a continuacion se realizaron con una Notebook de las siguientes características:
   - Intel i7-8550U, 4 cores, 2 threads/core
   - 8gb RAM
   - Pop!_OS 22.04
 </details>
 
-Este endpoint, ante una request, envia una peticion a `http://bbox:9091` y devuelve su resultado. De pruebas anteriores se dedujo que el puerto `9091` corresponde al servicio de espera sincronico de bbox, por lo que se adopto esta nomenclatura para nuestra aplicacion en Node.JS
+Este endpoint, ante una request, envia una petición a `http://bbox:9091` y devuelve su resultado. De pruebas anteriores se dedujo que el puerto `9091` corresponde al servicio de espera sincrónico de bbox, por lo que se adopto esta nomenclatura para nuestra aplicacion en Node.JS
 
 ### Escenario: Breakpoint
 
-Al igual que antes, comenzaremos con una carga lineal incremental para determinar el punto de quiebre del sistema. Siendo un endpoint mas sensible, incrementaremos la carga mas suavemente:
+Al igual que antes, comenzaremos con una carga lineal incremental para determinar el punto de quiebre del sistema. Siendo un endpoint mas sensible, incrementaremos la carga más suavemente:
+
 ```yaml
 - name: Slow Ramp
   duration: 300   # seconds
@@ -27,15 +28,16 @@ Vemos ahora los resultados:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/req-state.png?raw=true)
 
-Viendo el grafico de Requests por Segundo resulta evidente que **el endpoint soportara hasta 6.5-7 rps aproximadamente**. Luego de unos segundos de mantener este throughput comenzamos a tener los primeros errores, sin señales de recuperacion.
+Viendo el grafico de Requests por Segundo resulta evidente que **el endpoint soportara hasta 6.5-7 rps aproximadamente**. Luego de unos segundos de mantener este throughput comenzamos a tener los primeros errores, sin señales de recuperación.
 
-Vemos ademas que **en condiciones normales (<6 rps) nuestro endpoint /sync dara 1.47 segundos de latencia** como mediana, lo cual esta claramente relacionado con los timeouts de bbox.
+Vemos además que **en condiciones normales (<6 rps) nuestro endpoint /sync dará 1.47 segundos de latencia** como mediana, lo cual esta claramente relacionado con los timeouts de bbox.
 
-Estudiaremos ahora el comportamiento antes cargas de larga duracion.
+Estudiaremos ahora el comportamiento antes cargas de larga duración.
 
 ### Escenario: Load
 
 A fin de testear el umbral de 6-7 rps, diseñaremos un test como el siguiente:
+
 ```yaml
 - name: Slow Ramp
   duration: 45   # seconds
@@ -57,13 +59,14 @@ Obtenemos los resultados:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/load/sync/req-state.png?raw=true)
 
 Por lo que concluimos:
-- Salvo por un pequeño estres al comienzo, el endpoint soporta sin problemas una carga de 6rps por largos periodos de tiempo.
-- En cuanto alcanzamos 7rps, las requests se comienzan a acumular, la latencia comienza a subir y eventualmente lanza errores sin señales de recuperacion.
-- No parece haber un punto donde el sistema degrade su servicio pero continue atendiendo sin errores, como si pasaba en /ping.
+- Salvo por un pequeño estrés al comienzo, el endpoint soporta sin problemas una carga de 6rps por largos periodos de tiempo.
+- En cuanto alcanzamos 7rps, las requests se comienzan a acumular, la latencia comienza a subir y eventualmente lanza errores sin señales de recuperación.
+- No parece haber un punto donde el sistema degrade su servicio pero continúe atendiendo sin errores, como si pasaba en /ping.
 
 ### Escenario: Spike
 
-Finalmente, probaremos si el endpoint puede recuperarse ante cargas breves e intensas. Para ello usaremos una configuracion del estilo:
+Finalmente, probaremos si el endpoint puede recuperarse ante cargas breves e intensas. Para ello usaremos una configuración del estilo:
+
 ```yaml
 - name: Plain Line
 duration: 45
@@ -103,7 +106,7 @@ duration: 60
 arrivalRate: 2
 ```
 
-Vemos una configuracion similar al que teniamos en ping: un primer spike breve de 7rps, un segundo spike breve de 14rps, y un ultimo mas largo de 14rps. Notar que tendremos dos cooldowns al final, uno de 3rps y otro de 2rps, que resultan evidentes cuando vemos los resultados:
+Vemos una configuracion similar al que teníamos en ping: un primer spike breve de 7rps, un segundo spike breve de 14rps, y un ultimo mas largo de 14rps. Notar que tendremos dos cooldowns al final, uno de 3rps y otro de 2rps, que resultan evidentes cuando vemos los resultados:
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/sync/scenarios.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/sync/rps.png?raw=true)
@@ -111,8 +114,9 @@ Vemos una configuracion similar al que teniamos en ping: un primer spike breve d
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/spike/sync/req-state.png?raw=true)
 
 Descubrimos que:
+
 - El sistema soporta breves picos de 7rps sin problemas.
 - El sistema no soporta breves picos (25 seg) de 14rps, pero luego de ~1 segundo de terminar el pico vuelve a recuperarse.
 - El sistema no soporta largos picos (60 seg) de 14rps, y no parece recuperarse durante 100 segundos de cooldown de 3rps. Recien cuando bajamos a 2rps se estabiliza.
 
-Con esta informacion concluimos que sync podra soportar breves picos de carga, pero que puede quedar en un estado irrecuperable si resultan ser cargas de largas duracion.
+Con esta información, concluimos que sync podrá soportar breves picos de carga, pero que puede quedar en un estado irrecuperable si resultan ser cargas de largas duración.
