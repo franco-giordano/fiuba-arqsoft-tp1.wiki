@@ -19,4 +19,4 @@ Los endpoints sync y async no sufren modificaciones considerables en lo que se r
 
 En cuanto al endpoint heavy, se nota una mejoría en un principio, soportando una mayor carga inicial, pero igualmente falla rápidamente ya que no le da tiempo a terminar los pedidos anteriores. Aún así, si este endpoint se lo utilizase de manera correcta, es decir, sin saturarlo, podría escalar añadiendo nodos de node siempre y cuando queden núcleos libres en el procesador que puedan realizar la tarea.
 
-Por último, si bien se esperaba una mejoría con respecto al endpoint de ping, ya que no utiliza el servicio de Bbox, no se notaron diferencias considerables en la ejecución de los escenarios.
+Por último, si bien se esperaba una mejoría con respecto al endpoint de ping, ya que no utiliza el servicio de Bbox, no se notaron diferencias considerables en la ejecución de los escenarios. Para este ultimo caso seria interesante repetir las cargas utilizando algun servidor remoto, con el objetivo de descartar a la PC local como cuello de botella.
