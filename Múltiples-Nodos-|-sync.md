@@ -24,10 +24,10 @@ Al igual que antes, comenzaremos con una carga lineal incremental para determina
 
 Vemos ahora los resultados:
 
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/scenarios.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/rps.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/latency.png?raw=true)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/single-node/breakpoint/sync/req-state.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/multinode/breakpoint/sync/scenarios.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/multinode/breakpoint/sync/rps.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/multinode/breakpoint/sync/latency.png?raw=true)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/multinode/breakpoint/sync/req-state.png?raw=true)
 
 Viendo el grafico de Requests por Segundo resulta evidente que **el endpoint soportara hasta 6.5-7 rps aproximadamente**. Luego de unos segundos de mantener este throughput comenzamos a tener los primeros errores, sin señales de recuperacion.
 
