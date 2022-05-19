@@ -6,3 +6,4 @@ El siguiente diagrama de Componentes y Conectores muestra una vista de la arquit
 </p>
 
 Notar que contamos con una sola instancia (contenedor) de nuestra aplicacion Node, y que la interaccion entre Node y BBox no utiliza NGINX.
+
