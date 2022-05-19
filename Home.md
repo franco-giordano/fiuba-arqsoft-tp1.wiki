@@ -1,3 +1,5 @@
+> _1C FIUBA 2022 - Arquitectura de Software. Integrantes: Guido Botta, Franco Giordano, Julian Ventura._
+
 La presente wiki presenta los resultados de las investigaciones para el primer trabajo practico de Arquitectura de Software.
 
 A continuacion, la tabla de contenidos junto con los links a cada seccion:
