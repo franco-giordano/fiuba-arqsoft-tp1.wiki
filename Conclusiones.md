@@ -7,7 +7,11 @@ Como se esperaba, el orden de los endpoints que más carga soportan, de mayor a 
 1. Sync
 1. Heavy
 
-Esto se debe a que ping recibe la request y rápidamente responde, sin ir a bbox. Async es superior a sync gracias al uso de programación asincrónica, que permite continuar procesando otras requests cuando se utilizan operaciones que requieren dejar al procesador esperando por algún recurso. El endpoint heavy era evidente que iba a ser el que menos carga soportase, ya que requiere del uso de procesador de manera continua durante un tiempo prolongado.
+Ping es el superior, ya que recibe la request y rápidamente responde, sin ir a bbox. 
+
+Async es superior a sync gracias al uso de programación asincrónica, que permite continuar procesando otras requests cuando se utilizan operaciones que requieren dejar al procesador esperando por algún recurso. 
+
+Por último, el endpoint heavy era evidente que iba a ser el que menos carga soportase, ya que requiere del uso de procesador de manera continua durante un tiempo prolongado.
 
 ### Comparación de Nodo Único y Multinodo
 
