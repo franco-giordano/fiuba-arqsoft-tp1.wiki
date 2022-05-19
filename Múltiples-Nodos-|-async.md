@@ -50,6 +50,12 @@ Resultados:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-req3.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-req4.png)
 
+Al igual que en el anterior escenario, el comportamiento es muy similar al de nodo único. No parece haber diferencias en este escenario.
 
+Se puede analiar si el comportamiento cambia en cuanto al uso de recursos:
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-res.png)
+
+Se puede notar un decrecimiento en el uso de cpu y un crecimiento en el uso de memoria, al igual que en el caso de nodo único. Lo que si se puede observar es un menor porcentaje en el pico máximo gracias a la distribución de carga. Lo mismo ocurre con el uso de la memoria.
+
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-res2.png)
