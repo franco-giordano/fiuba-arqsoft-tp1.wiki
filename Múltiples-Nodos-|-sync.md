@@ -1,16 +1,16 @@
 
 <details>
-  <summary>Caracteristicas de la PC</summary>
+  <summary>Características de la PC</summary>
   
-  Las pruebas a continuacion se realizaron con una Notebook de las siguientes caracteristicas:
+  Las pruebas a continuacion se realizaron con una Notebook de las siguientes características:
   - Intel i7-8550U, 4 cores, 2 threads/core
   - 8gb RAM
   - Pop!_OS 22.04
 </details>
 
-Este endpoint, ante una request, envia una peticion a `http://bbox:9091` y devuelve su resultado. De pruebas anteriores se dedujo que el puerto `9091` corresponde al servicio de espera sincronico de bbox, por lo que se adopto esta nomenclatura para nuestra aplicacion en Node.JS.
+Este endpoint, ante una request, envia una petición a `http://bbox:9091` y devuelve su resultado. De pruebas anteriores se dedujo que el puerto `9091` corresponde al servicio de espera sincrónico de bbox, por lo que se adopto esta nomenclatura para nuestra aplicacion en Node.JS.
 
-Si bien podriamos probar su performance al contar con multiples nodos, la realidad es que la misma no deberia cambiar para nada pues seguimos teniendo a bbox como un solo nodo. Por ello, haremos solo tests de breakpoint y load para confirmar que los cambios no son significativos. Realizar estos tests nos sirven para confirmar que, en el endpoint sync, el cuello de botella no es nuestra aplicacion sino bbox.
+Si bien podríamos probar su performance al contar con múltiples nodos, la realidad es que la misma no deberia cambiar para nada pues seguimos teniendo a bbox como un solo nodo. Por ello, haremos solo tests de breakpoint y load para confirmar que los cambios no son significativos. Realizar estos tests nos sirven para confirmar que, en el endpoint sync, el cuello de botella no es nuestra aplicacion sino bbox.
 
 ### Escenario: Breakpoint
 
@@ -56,5 +56,5 @@ Obtenemos los resultados:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/multinode/load/sync/latency.png?raw=true)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/main/perf/results/multinode/load/sync/req-state.png?raw=true)
 
-Terminamos de confirmar lo que sospechabamos: la performance de sync no se ve afectada al escalar nuestra aplicacion horizontalmente. Por lo tanto, el cuello de botella sera bbox.
+Terminamos de confirmar lo que sospechábamos: la performance de sync no se ve afectada al escalar nuestra aplicacion horizontalmente. Por lo tanto, el cuello de botella será bbox.
 
