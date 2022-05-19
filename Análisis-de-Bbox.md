@@ -1,7 +1,7 @@
 
 De los resultados obtenidos en los análisis previos, observamos que uno de los endpoints de bbox tiene una baja tolerancia a un nivel medio de requests por segundo. Nuestra hipótesis es que dicho endpoint fue implementado de forma sincrónica con un número desconocido de threads. Al recibir una request, esta será asignada a algún thread libre el cuál se bloqueará en ella hasta poder dar una respuesta al cliente.
 
-Relizaremos un estudio sobre ambos endpoints para caracterizarlos. 
+Realizaremos un estudio sobre ambos endpoints para caracterizarlos. 
 El análisis comienza con un escenario que envía una request por segundo, con el objetivo de medir el tiempo de respuesta de ambos endpoints con baja carga.
 Luego, la carga comienza a aumentar de forma lineal hasta alcanzar unas 8 request por segundo, punto en el que observamos que el presunto endpoint sincrónico comenzaba a fatigarse.
 
@@ -46,7 +46,7 @@ Sabemos que el punto de quiebre del sistema se producirá cuando la tasa de rece
 </p>
 
 
-En dicha relación, la tasa de recepción corresponde al punto de quiebre que hemos hayado, aproximadamente 6.75 r/s.
+En dicha relación, la tasa de recepción corresponde al punto de quiebre que hemos hallado, aproximadamente 6.75 r/s.
 
 La tasa de procesamiento por worker la podemos obtener a partir del dato de latencia del sistema, que resulto ser 1.47 s
 
@@ -68,7 +68,7 @@ En el siguiente gráfico se observa la tasa efectiva de generación de Artillery
 
 ![rquest-per-second-async](https://user-images.githubusercontent.com/43799596/168498475-cd73d9b3-a546-4aa9-8e4a-1ced56bc7293.png)
 
-Observamos que ambos gráficos son practicamente idénticos, por lo que Artillery no se vió en la necesidad de aplicar throttling al envío de requests como si sucedió en el endpoint anterior.
+Observamos que ambos gráficos son prácticamente idénticos, por lo que Artillery no se vio en la necesidad de aplicar throttling al envío de requests como si sucedió en el endpoint anterior.
 
 En el siguiente gráfico vemos la latencia de cada request enviada.
 
