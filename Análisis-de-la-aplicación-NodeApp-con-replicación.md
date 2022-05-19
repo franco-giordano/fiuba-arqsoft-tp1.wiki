@@ -5,6 +5,6 @@ Al igual que en la sección anterior, se adjunta un diagrama de Componentes y Co
   <img src="https://user-images.githubusercontent.com/43799596/169165183-3d0751ec-ee69-4b03-bbba-4df8f0856d10.png" />
 </p>
 
-Notar que contamos con multiples instancias (contenedor) de nuestra aplicacion Node.
+Notar que contamos con múltiples instancias (contenedor) de nuestra aplicacion Node.
 
-**Para las pruebas hechas a continuacion se utilizo una replicacion de 3 instancias para Node.**
+**Para las pruebas hechas a continuacion se utilizo una replicación de 3 instancias para Node.**
