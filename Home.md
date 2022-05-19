@@ -2,38 +2,54 @@
 
 La presente wiki presenta los resultados de las investigaciones para el primer trabajo practico de Arquitectura de Software.
 
-A continuacion, la tabla de contenidos junto con los links a cada seccion:
+# Metodologia
 
-# Sección 1
+Dejamos algunos puntos a considerar sobre la forma en que se realizaron las pruebas de carga:
+- Algunas pruebas se realizaron en distintas computadoras de distintos integrantes del equipo. Por ello, al comienzo de cada test, se indican las caracteristicas de la PC donde se ejecutaron las pruebas.
+- Todas las pruebas se realizaron sobre la misma computadora que corria los servicios. (es decir, docker-compose + artillery en la misma PC)
+- Se dividio el analisis segun cada endpoint, dado que cada uno presenta una naturaleza muy distinta.
+- En todos los casos, las pruebas simularon multiples usuarios siempre accediendo al mismo endpoint.
+- En general, se realizaron pruebas breakpoint, load y spike, que ejemplificamos con una imagen a continuacion:
+![index](https://user-images.githubusercontent.com/31712363/169377386-228a79ed-a34e-4b40-b0c7-574cebbfaca1.jpg)
+- El objetivo y flujo de trabajo en general, para un endpoint en particular, fue:
+  - Encontrar puntos de quiebre y 'valores interesantes' con un breakpoint test.
+  - Entender como el sistema reacciona ante cargas altas durante un largo periodo de tiempo, con un load test.
+  - Entender si el sistema, ante una carga breve e intensa, puede recuperarse automaticamente y en cuanto tiempo, con un spike test.
 
-### Un Nodo
+---
 
-#### [Introducción y Arquitectura](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-la-aplicaci%C3%B3n-NodeApp-sin-replicaci%C3%B3n)
+# Tabla de Contenidos 
 
-#### [Un Nodo | ping](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-ping)
+## Sección 1
 
-#### [Un Nodo | sync](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-sync)
+#### Un Nodo
 
-#### [Un Nodo | async](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-nodo-%7C-async)
+##### [Introducción y Arquitectura](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-la-aplicaci%C3%B3n-NodeApp-sin-replicaci%C3%B3n)
 
-#### [Un Nodo | heavy](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-nodo-%7C-heavy)
+##### [Un Nodo | ping](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-ping)
 
-### Múltiples Nodos
+##### [Un Nodo | sync](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-Nodo-%7C-sync)
 
-#### [Introducción y Arquitectura](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-la-aplicaci%C3%B3n-NodeApp-con-replicaci%C3%B3n)
+##### [Un Nodo | async](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-nodo-%7C-async)
 
-#### [Múltiples Nodos | ping](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-ping)
+##### [Un Nodo | heavy](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Un-nodo-%7C-heavy)
 
-#### [Múltiples Nodos | sync](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-sync)
+#### Múltiples Nodos
 
-#### [Múltiples Nodos | async](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-async)
+##### [Introducción y Arquitectura](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-la-aplicaci%C3%B3n-NodeApp-con-replicaci%C3%B3n)
 
-#### [Múltiples Nodos | heavy](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-heavy)
+##### [Múltiples Nodos | ping](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-ping)
 
-### Conclusiones
+##### [Múltiples Nodos | sync](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-sync)
 
-#### [Conclusiones](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Conclusiones)
+##### [Múltiples Nodos | async](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-async)
 
-# Sección 2
+##### [Múltiples Nodos | heavy](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/M%C3%BAltiples-Nodos-%7C-heavy)
 
-#### [Análisis de Bbox](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-Bbox)
+#### Conclusiones
+
+##### [Conclusiones](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/Conclusiones)
+
+## Sección 2
+
+##### [Análisis de Bbox](https://github.com/franco-giordano/fiuba-arqsoft-tp1/wiki/An%C3%A1lisis-de-Bbox)
