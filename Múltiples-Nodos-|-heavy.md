@@ -7,9 +7,11 @@
   - Linux Mint 20.1
 </details>
 
+En este caso, se analizará el comportamiento sobre el mismo endpoint heavy, pero con 3 nodos de node. Se espera que soporte al menos 3 veces más carga que en nodo único. Aunque no se espera una gran mejoría con respecto a lo que se había visto antes.
+
 ### Escenario: Heavy
 
-Al igual que en el caso de único nodo, se espera que este endpoint aguante poca carga. Al instanciar 3 nodos de node, se espera que soporte al menos 3 veces más carga que en nodo único. La configuración utilizada es la misma que en el primer caso:
+Al igual que en el caso de único nodo, se espera que este endpoint aguante poca carga, por lo que la configuración utilizada es la misma que en el primer caso:
 
 ```yaml
 phases:

@@ -7,12 +7,49 @@
   - Linux Mint 20.1
 </details>
 
+Se analizará el mismo endpoint async, pero con 3 nodos de node. Para este caso no se espera un cambio en ninguno de los escenarios, ya que se da por supuesto que el cuello de botella está siendo generado en Bbox. Aún así, se pondrá a prueba los distintos escenarios.
+
 ### Escenario: Breakpoint
 
-COMPLETAR
+Se utilizará el mismo archivo de configuración para el escenario:
+
+```yaml
+phases:
+  - name: Ramp
+    duration: 400   # seconds
+    arrivalRate: 10
+    rampTo: 1100
+```
 
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/0cf0323e9a786a9185ecee8d39fc1b89b9aaa06c/perf/results/multinode/breakpoint/async/async%20breakpoint/breakpoint-async-req1.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/0cf0323e9a786a9185ecee8d39fc1b89b9aaa06c/perf/results/multinode/breakpoint/async/async%20breakpoint/breakpoint-async-req2.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/0cf0323e9a786a9185ecee8d39fc1b89b9aaa06c/perf/results/multinode/breakpoint/async/async%20breakpoint/breakpoint-async-req3.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/0cf0323e9a786a9185ecee8d39fc1b89b9aaa06c/perf/results/multinode/breakpoint/async/async%20breakpoint/breakpoint-async-req4.png)
-![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/0cf0323e9a786a9185ecee8d39fc1b89b9aaa06c/perf/results/multinode/breakpoint/async/async%20breakpoint/breakpoint-async-res.png)
+
+Se puede observar que el comportamiento es muy similar a lo visto en nodo único. Esto era esperado, y si bien hay ciertas diferencias muy pequeñas con respecto al de nodo único, se cree que no tiene que ver con tener múltiples instancias de node, sino que son pequeñas fluctuaciones particulares de la corrida.
+
+### Escenario: Load
+
+Por la similitud del escenario breakpoint, se tomó el mismo escenario para el de carga:
+
+```yaml
+phases:
+  - name: Ramp
+    duration: 60   # seconds
+    arrivalRate: 1
+    rampTo: 400
+  - name: Plain Line
+    duration: 360
+    arrivalRate: 400
+```
+
+Resultados:
+
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-req1.png)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-req2.png)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-req3.png)
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-req4.png)
+
+
+
+![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/3f57b3f9464c81908a629903fa9b5b31bbb1e9b1/perf/results/multinode/load/async/async%20load/load-async-res.png)
