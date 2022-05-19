@@ -113,3 +113,7 @@ Resultados:
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/e3b0d06b521638bab497a897385d7ed0d63831a7/perf/results/multinode/spike/async/async%20spike/spike-async-req2.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/e3b0d06b521638bab497a897385d7ed0d63831a7/perf/results/multinode/spike/async/async%20spike/spike-async-req3.png)
 ![](https://github.com/franco-giordano/fiuba-arqsoft-tp1/blob/e3b0d06b521638bab497a897385d7ed0d63831a7/perf/results/multinode/spike/async/async%20spike/spike-async-req4.png)
+
+Al igual que los casos anteriores, se puede observar el mismo comportamiento que en nodo único, sin ningún cambio relevante.
+
+En cuanto al consumo de recursos, si bien no se realizó un análisis en el caso de nodo único ya que no se observó nada que pareciera de importancia, el comportamiento es similar en cada uno de los nodos.
