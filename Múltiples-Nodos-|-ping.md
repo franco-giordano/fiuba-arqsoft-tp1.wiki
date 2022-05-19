@@ -62,7 +62,7 @@ A continuacion los resultados:
 
 Encontramos las primeras diferencias:
 
-- En un nodo teníamos un patrón cíclico desciente. Aqui, en multinodo, tenemos algunos picos pero que parecen estabilizarse al final.
+- En un nodo teníamos un patrón cíclico descendente. Aqui, en multinodo, tenemos algunos picos pero que parecen estabilizarse al final.
 - Antes, los picos máximos rondaban los 6-8 segundos de latencia. Aqui tenemos picos de 2-3 segundos de latencia. Asi, reducimos la latencia para extensas cargas en un tercio.
 
 Para confirmar que estamos haciendo uso de todos los nodos de nuestra app, vemos los recursos usados por el sistema:
